@@ -99,9 +99,8 @@ em,sup,label,nav a.active{color:var(--plum)}
 .list .book:is(.b4,.b5){background-size:auto,201% auto}
 
 /* Proporciones relativas al ancho útil de cada cubierta */
-.book>div{container-type:inline-size;width:100%;--silver:linear-gradient(112deg,#777984,#c6c8cf 24%,#81838f 48%,#c2c4cb 75%,#747682)}
-.book:is(.b1,.b3)>div{--silver:linear-gradient(112deg,#d2d2db,#fff 24%,#c2c2ce 48%,#f6f6fa 75%,#c6c6d1)}
-.book b,.book.b1 span{background:var(--silver);filter:drop-shadow(0 1px 1px #28243588)}
+.book>div{container-type:inline-size;width:100%}
+.book b,.book.b1 span{background:linear-gradient(116deg,#fff 3%,#b4aeb9 19%,#fff 28%,#dddbe3 39%,#a5a1b2 48%,#faf9ff 61%,#fff 68%,#b8b2bc 80%,#fff 95%)}
 .book.b1 span{background-clip:text;color:transparent;font-family:M;font-weight:310;letter-spacing:-.05em}
 :not(.list)>.book>div{display:flex;flex-direction:column;align-items:flex-start}
 :not(.list)>.book b{width:50cqw;height:13.1cqw;margin:0 0 5.2cqw;flex:none}
