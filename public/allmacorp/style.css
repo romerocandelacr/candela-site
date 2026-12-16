@@ -114,3 +114,19 @@ em,sup,label,nav a.active{color:var(--plum)}
 .list .book.b1 span{vertical-align:middle}
 .list .book.b1 b{margin-right:0}
 .list .book>div{min-width:0}
+/* Isotipo común de las cubiertas */
+.book aside:before{
+ content:"";
+ background:linear-gradient(116deg,#fdfdff,#b4aeb9 40%,#fff 72%,#c2c2ce);
+ display:block;
+ position:absolute;
+ width:10.4%;
+ aspect-ratio:1;
+ top:9%;
+ right:8%;
+ -webkit-mask:url(isotipo.svg) center/contain no-repeat;
+ mask:url(isotipo.svg) center/contain no-repeat;
+}
+.list .book aside:before{position:static;width:24px}
+@media(max-width:690px){.list .book aside{flex-direction:column;gap:7px}.list .book aside:before{width:20px}}
+.list .book aside{white-space:nowrap;flex-shrink:0}
