@@ -1,35 +1,19 @@
 import {get,list} from '@vercel/blob'
 import {handleUpload} from '@vercel/blob/client'
-import {createHmac,timingSafeEqual} from 'node:crypto'
+import {authorized} from '../../lib/session'
 import {Readable} from 'node:stream'
 import {pipeline} from 'node:stream/promises'
 
 export const config={api:{bodyParser:{sizeLimit:'8kb'},responseLimit:false}}
 const prefix='allma/'
 const valid=/^allma\/(Referencia|Investigación)\/[a-f0-9]{32}-[\p{L}\p{N} _().-]{1,140}\.pdf$/u
-const cookie='allma_session'
-function equal(a,b){
- const x=Buffer.from(a),y=Buffer.from(b)
- return x.length===y.length && timingSafeEqual(x,y)
-}
 export default async function handler(req,res){
  res.setHeader('Cache-Control','private, no-store')
  res.setHeader('X-Content-Type-Options','nosniff')
  const post=req.method==='POST'
  if(post && (req.headers['x-allma']!=='1'||req.headers['sec-fetch-site']==='cross-site'))return res.status(403).end()
- const key=process.env.ALLMA_TEAM_KEY
- const session=(value,seconds)=>res.setHeader('Set-Cookie',cookie+'='+value+'; Path=/api/allma; HttpOnly; SameSite=Strict; Max-Age='+seconds+(process.env.VERCEL?'; Secure':''))
- if(post&&req.body?.action==='logout'){session('',0);return res.status(204).end()}
- if(!key||key.length<16||!process.env.BLOB_READ_WRITE_TOKEN)return res.status(503).json({setup:true})
- const sign=t=>createHmac('sha256',key).update('session:'+t).digest('hex')
- if(post&&req.body?.action==='login'){
-  if(typeof req.body.key!=='string'||!equal(req.body.key,key))return res.status(401).end()
-  const t=String(Date.now()+8*3600000)
-  session(t+'.'+sign(t),28800)
-  return res.status(204).end()
- }
- const [t,sig]=(req.cookies[cookie]||'').split('.')
- if(!sig||Number(t)<=Date.now()||!equal(sig,sign(t)))return res.status(401).end()
+ if(!authorized(req))return res.status(401).end()
+ if(!process.env.BLOB_READ_WRITE_TOKEN)return res.status(503).json({setup:true})
  try{
   if(post){
    const path=req.body?.payload?.pathname

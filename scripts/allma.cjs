@@ -1,6 +1,6 @@
 // Regenerate the initial HTML after changing the book data.
 const fs=require('node:fs'),vm=require('node:vm')
-const root='public/allmacorp/'
+const root='library/'
 const read=name=>fs.readFileSync(root+name,'utf8')
 const main={},nav={classList:{remove(){}}}
 const document={documentElement:{classList:{add(){}}},querySelector:q=>q==='main'?main:q==='nav'?nav:{close(){}},querySelectorAll:()=>[]}

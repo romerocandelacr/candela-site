@@ -3,12 +3,17 @@ import {useEffect,useState} from 'react'
 import {upload} from '@vercel/blob/client'
 
 const url='/api/allma'
-const post=body=>fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-Allma':'1'},body:JSON.stringify(body)})
+export async function getServerSideProps({req,res}){
+ const {authorized}=await import('../../lib/session')
+ res.setHeader('Cache-Control','private, no-store')
+ if(!authorized(req))return {redirect:{destination:'/allmacorp',permanent:false}}
+ return {props:{}}
+}
 export default function Archivo(){
  const [docs,setDocs]=useState(null),[status,setStatus]=useState('Cargando…'),[busy,setBusy]=useState(false),[query,search]=useState('')
  async function load(){
   const r=await fetch(url,{cache:'no-store'})
-  if(r.status===401){setDocs(null);setStatus('');return}
+  if(r.status===401){setDocs(null);setStatus('Sesión finalizada. Vuelve a ingresar en la biblioteca.');return}
   if(r.status===503){setStatus('El archivo privado está pendiente de activación en Vercel.');return}
   if(!r.ok)throw Error('No se pudo consultar el archivo.')
   setDocs(await r.json());setStatus('')
@@ -19,12 +24,6 @@ export default function Archivo(){
   const form=e.currentTarget,fields=new FormData(form)
   setBusy(true);setStatus('')
   try{
-   if(!docs){
-    const r=await post({action:'login',key:fields.get('key')})
-    if(r.status===401)throw Error('Clave incorrecta.')
-    if(!r.ok)throw Error('El archivo privado está pendiente de activación en Vercel.')
-    form.reset();await load();return
-   }
    const file=fields.get('pdf')
    if(file.size>25*1024*1024)throw Error('El PDF supera los 25 MB.')
    if(!/\.pdf$/i.test(file.name)||await file.slice(0,5).text()!=='%PDF-')throw Error('Selecciona un PDF válido.')
@@ -46,10 +45,10 @@ export default function Archivo(){
  button:disabled{opacity:.55}a{border-top:1px solid #dedbe0;padding:16px 0;text-decoration:none;color:inherit;overflow-wrap:anywhere}
  small,p{color:#705773;line-height:1.55}input[type=search]{width:100%}
  `}</style>
- <section><h2>Archivo de miembros</h2>{docs&&<button onClick={async()=>{await post({action:'logout'});setDocs(null);setStatus('');search('')}}>Cerrar sesión</button>}</section>
- <p>{docs?'Comparte documentos con el equipo · PDF de hasta 25 MB':'Acceso privado para subir y consultar PDF de referencia e investigación.'}</p>
- <form onSubmit={submit}>{docs?<><select name="type" aria-label="Categoría"><option>Referencia</option><option>Investigación</option></select><input name="pdf" type="file" accept=".pdf,application/pdf" aria-label="PDF" required/></>:<input name="key" type="password" placeholder="Clave de equipo" aria-label="Clave de equipo" required/>}
- <button disabled={busy||status.includes('activación')}>{docs?'Subir PDF':'Entrar'}</button></form>
+ <section><h2>Archivo de miembros</h2></section>
+ {docs&&<><p>Comparte documentos con el equipo · PDF de hasta 25 MB</p>
+ <form onSubmit={submit}><select name="type" aria-label="Categoría"><option>Referencia</option><option>Investigación</option></select><input name="pdf" type="file" accept=".pdf,application/pdf" aria-label="PDF" required/>
+ <button disabled={busy}>Subir PDF</button></form></>}
  <p role="status">{status}</p>
  {docs&&<><input type="search" placeholder="Buscar por nombre o categoría" value={query} onChange={e=>search(e.target.value)}/>
  {!docs.length&&<p>Aún no hay documentos compartidos.</p>}
