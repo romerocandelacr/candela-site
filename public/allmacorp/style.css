@@ -97,3 +97,13 @@ em,sup,label,nav a.active{color:var(--plum)}
 .b4{--panel:left}
 .b5{--panel:right}
 .list .book:is(.b4,.b5){background-size:auto,201% auto}
+
+/* Acabados metálicos del logotipo en las seis cubiertas */
+.book b{
+ background:linear-gradient(116deg,#633337 3%,#a76255 17%,#ffe4cd 25%,#a45b4e 31%,#6e363b 43%,#c47b68 57%,#fee1c6 63%,#904539 72%,#673338 88%,#d4947d);
+}
+.book:is(.b1,.b3) b{
+ background:linear-gradient(116deg,#fff 3%,#b4aeb9 19%,#fff 28%,#dddbe3 39%,#a5a1b2 48%,#faf9ff 61%,#fff 68%,#b8b2bc 80%,#fff 95%);
+}
+.book>div{filter:drop-shadow(0 0.6px 0.45px #511f3055)}
+.book:is(.b1,.b3)>div{filter:drop-shadow(0 1px 1px #18081755)}
