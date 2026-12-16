@@ -22,7 +22,7 @@ function render(){
  document.querySelectorAll('.views button').forEach((el,k)=>el.onclick=()=>{list=!!k;render()})
  }else if(tab===1)main.innerHTML=hero(tabs[1])+'<article><label>Corporación ALLMA SAC</label><h2>Mapa de marcas</h2><p>Relaciones y jerarquías pendientes de validación estratégica.</p>'+books.map(([n,s],k)=>row('#libro/'+(k+1)+'/3','ALLMA '+n,s||'Rol dentro del ecosistema')).join('')+'</article>'
  else{
- main.innerHTML=hero(tabs[2])+'<article><label>Archivo interno</label><p>Los documentos de referencia están reservados al equipo de Dirección Creativa.</p></article>'
+ main.innerHTML=hero(tabs[2])+'<iframe title="Archivo de PDF para miembros" src="/allmacorp/archivo" style="border:0;width:100%;height:70vh"></iframe>'
  }
 }
 function modal(html){panel.innerHTML=html;dialog.showModal()}
