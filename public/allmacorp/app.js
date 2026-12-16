@@ -9,7 +9,7 @@ const wave='<svg aria-hidden="true" viewBox="0 0 900 310" preserveAspectRatio="n
 function row(href,title,sub='',extra=''){return `<a class="row" href="${href}" ${extra}><div>${title}<small>${sub}</small></div>${arrow}</a>`}
 function cover(i){let [name,sub]=books[i];return `<a class="book b${i}" style="--x:${i%3*50}%;--y:${i>2?100:0}%" href="#libro/${i+1}"><div><b>ALLMA</b> <span>${name}</span><small>${sub}</small></div><aside>VOL. ${num(i)} <i>${arrow}</i></aside></a>`}
 function render(){
- dialog.close();$('nav').classList.remove('open')
+ dialog.close?.();$('nav').classList.remove('open')
  let [route,b,c]=location.hash.slice(1).split('/'),i=+b-1,j=+c-1
  let tab=Math.max(0,routes.indexOf(route))
  $('nav').innerHTML=tabs.map((t,k)=>`<a class="${k===tab?'active':''}" href="#${routes[k]}">${t}</a>`).join('')
@@ -40,4 +40,4 @@ $('#search').onclick=()=>{
  input.oninput();$('#results').onclick=()=>dialog.close()
 }
 window.onhashchange=()=>{render();scrollTo(0,0)}
-render()
+render();document.documentElement.classList.add("ready")
