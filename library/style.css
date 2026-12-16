@@ -16,7 +16,6 @@ nav a:hover,nav .active{color:#19171b;border-color:#96759a}
 #menu{display:none}
 main{padding:0 var(--pad);min-height:75vh}
 .hero{margin:0 calc(-1 * var(--pad));padding:0 var(--pad);position:relative;overflow:hidden;height:clamp(240px,20vw,360px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 83% 75%,#d7c8df99,transparent 52%),linear-gradient(110deg,#fff 25%,#f4f2f5);border-bottom:var(--line)}
-svg{position:absolute;width:59%;height:100%;right:0;top:0;fill:none;stroke:#9776a2;stroke-width:.73;opacity:.76;mask-image:linear-gradient(90deg,transparent,#000 43%)}
 label{position:relative;font:500 11px M;letter-spacing:2.1px;text-transform:uppercase;gap:14px;color:#635869}
 label:before{content:'';width:38px;height:1px;background:#a183a9}
 h1,h2{position:relative;font:300 5.55vw/1.1 M;letter-spacing:-.06em;margin:21px 0 0}
@@ -63,7 +62,7 @@ textarea{height:35vh}
 .grid{grid-template-columns:repeat(2,1fr)}.book{font-size:2.5vw}.book b{font-size:5vw}.book small{font-size:14px}.reader{grid-template-columns:43% 1fr;gap:4vw}}
 @media(max-width:690px){
 header{height:70px}strong{font-size:26px}.brand span{font-size:12px;margin-left:12px;padding-left:12px;max-width:80px}
-.hero{height:226px}svg{width:100%;right:-25%;top:19%;opacity:.5}h1{font-size:10vw;max-width:85%}label{font-size:9px}
+.hero{height:226px}h1{font-size:10vw;max-width:85%}label{font-size:9px}
 .grid{grid-template-columns:1fr;gap:32px}.book{font-size:5.4vw}.book b{font-size:10vw}.book small{font-size:4vw}
 .bar{margin:26px 0 20px;font-size:17px}.reader{display:block}.reader>div:first-child{display:none}.list aside{font-size:0;gap:0}.list b,.list span{font-size:16px}.list small{font-size:13px}.list .book{gap:10px}.pill{font-size:13px;padding:12px}.row{font-size:15px}footer{font-size:11px}}
 
@@ -76,7 +75,6 @@ body{color:var(--ink);--line:1px solid #dedde7}
 .book b{display:block}
 .list .book b{display:inline-block;width:3em;margin-right:.25em}
 .hero{background:radial-gradient(ellipse at 92% 10%,#d1e2e1,transparent 37%),radial-gradient(ellipse at 82% 100%,#e0d4e4,transparent 43%),linear-gradient(115deg,#fcfbfc 27%,#e0e3ef)}
-.hero svg{stroke:#9283ac}
 h1,h2{font-family:var(--accent);font-weight:400;letter-spacing:-.065em;background:linear-gradient(115deg,#ac91b5,#8d94b8 46%,#754c79 92%);background-clip:text;color:transparent;width:fit-content;padding-right:.08em}
 h1{font-size:5.22vw}
 h2{font-size:clamp(30px,3.3vw,68px)}

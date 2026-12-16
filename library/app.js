@@ -10,7 +10,6 @@ const chapters=['Fundamentos y filosofía de marca','Misión, visión y valores'
 const prompts=['Definir el propósito y los principios que orientan las decisiones de marca.','Incorporar las formulaciones aprobadas y ejemplos de cómo se expresa cada valor.','Documentar las responsabilidades y los vínculos con las demás marcas.','Identificar los públicos prioritarios, sus necesidades y sus criterios de decisión.','Precisar la promesa de marca y las evidencias que la respaldan.','Describir el tono de voz y reunir ejemplos por canal.','Incorporar los recursos gráficos aprobados y sus reglas de uso. Las portadas son propuestas editoriales provisionales.','Seleccionar referencias de composición, iluminación, materiales y fotografía.','Definir los temas, mensajes y objetivos de comunicación.','Reunir ejemplos aprobados para soportes físicos y digitales.']
 const num=i=>String(i+1).padStart(2,'0'), esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'), arrow='<img src="/allmacorp/arrow-up-right.svg" alt="">'
 let entries={},list=false
-const wave='<svg aria-hidden="true" viewBox="0 0 900 310" preserveAspectRatio="none">'+Array.from({length:115},(_,i)=>{let t=i/114;return `<path d="M0 ${270+t*60} C260 ${285-t*180} 340 ${-170+t*590} 635 ${125+t*80} S910 ${270-t*590} 1050 20"/>`}).join('')+'</svg>'
 function row(href,title,sub='',extra=''){return `<a class="row" href="${href}" ${extra}><div>${title}<small>${sub}</small></div>${arrow}</a>`}
 function cover(i){let [name,sub]=books[i];return `<a class="book b${i}" style="--x:${i%3*50}%;--y:${i>2?100:0}%" href="#libro/${i+1}"><div><b>ALLMA</b> <span>${name}</span><small>${sub}</small></div><aside>VOL. ${num(i)} <i>${arrow}</i></aside></a>`}
 function render(){
@@ -18,7 +17,7 @@ function render(){
  let [route,b,c]=location.hash.slice(1).split('/'),i=+b-1,j=+c-1
  let tab=Math.max(0,routes.indexOf(route))
  $('nav').innerHTML=tabs.map((t,k)=>`<a class="${k===tab?'active':''}" href="#${routes[k]}">${t}</a>`).join('')
- const hero=title=>`<div class="hero">${wave}<label>Archivo de identidad</label><h1>${title}<em>.</em></h1></div>`
+ const hero=title=>`<div class="hero"><label>Archivo de identidad</label><h1>${title}<em>.</em></h1></div>`
  if(route==='libro'&&books[i]){
  let name='ALLMA '+books[i][0],id=b+'-'+c,body=entries[id],reading=!!chapters[j]
  main.innerHTML=`<article><a class="back" href="${reading?'#libro/'+b:'#biblioteca'}">← &nbsp; ${reading?name:'Biblioteca de marca'}</a><div class="reader"><div>${cover(i)}</div><div><label>${reading?'Capítulo '+num(j):'Volumen '+num(i)}</label><h2>${reading?chapters[j]:name}</h2>${reading?`<small>● &nbsp; ${body?'Borrador por validar':'Pendiente de desarrollo'}</small><p>${body?esc(body):prompts[j]}</p><div class="bar"><a href="#libro/${b}">Índice</a>${j<9?`<a href="#libro/${b}/${j+2}">Siguiente capítulo →</a>`:''}</div>`:'<div class="bar">Índice interactivo</div>'+chapters.map((t,k)=>row('#libro/'+b+'/'+(k+1),num(k)+'　'+t,entries[b+'-'+(k+1)]?'Por validar':'Por desarrollar')).join('')}</div></div></article>`
