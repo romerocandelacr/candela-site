@@ -33,14 +33,14 @@ sup{font-size:12px;letter-spacing:0;margin-left:5px}
 .book b{display:block;font:530 3.25vw/1.15 M;letter-spacing:-.065em;margin-bottom:4px}
 small{display:block;font:14px/1.4 Helvetica,Arial,sans-serif;letter-spacing:0;margin-top:8px;color:#746c79}
 .book small{color:inherit;font-size:1.04vw}
-.b1,.b3,.b4{color:white;background-color:#888;background-blend-mode:multiply}
+.b1,.b3{color:white;background-color:#888;background-blend-mode:multiply}
 .b1{background-color:#ccc}
 .b2 span,.b3 span{display:block;max-width:85%}
 .b2,.b5{background-color:#fff4;background-blend-mode:screen}
 aside{font:500 11px M;letter-spacing:1.6px}
 i{border:1px solid;border-radius:50%;width:39px;height:39px;justify-content:center}
 i img{width:19px}
-:is(.b1,.b3,.b4) img{filter:invert(1)}
+:is(.b1,.b3) img{filter:invert(1)}
 .list{display:block}
 .list .book{aspect-ratio:auto;padding:22px 4% 22px 9%;margin-bottom:20px;flex-direction:row;background-size:303% 250%;align-items:center}
 .list b,.list span{display:inline;font-size:20px}
@@ -84,8 +84,15 @@ em,sup,label,nav a.active{color:var(--plum)}
 .bar,.book span,h3,.brand span{font-family:var(--accent);font-weight:400}
 .pill{background:#46223f}
 .b0{background-color:#e4c2ca;background-blend-mode:luminosity}
-.b1,.b4{background-color:#47203f;background-blend-mode:luminosity}
+.b1{background-color:#47203f;background-blend-mode:luminosity}
 .b2{background-color:#eed5d8;background-blend-mode:luminosity}
-.b3{background-color:#525775;background-blend-mode:luminosity}
-.b5{background-color:#bfd7d4;background-blend-mode:luminosity}
+
+
 @media(max-width:690px){.brand strong{font-size:23px}h1{font-size:9.6vw}.bar{font-size:16px}}
+.book small{font-family:M,Helvetica,sans-serif;font-weight:480}
+.b3{background-color:#884c76;background-blend-mode:luminosity}
+.b3:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#391333bb,#40143999 32%,transparent 65%,#34132eb3)}
+.book.b4,.book.b5{background:linear-gradient(#fff5,#fff3 30%,transparent 56%),url(pro.png) var(--panel) center/201% 100% no-repeat;color:#322039}
+.b4{--panel:left}
+.b5{--panel:right}
+.list .book:is(.b4,.b5){background-size:auto,201% auto}
